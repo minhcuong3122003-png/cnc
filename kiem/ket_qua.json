@@ -1,0 +1,327 @@
+[
+ {
+  "ten": "giảm chuyển động: máy tách ngay",
+  "dat": true
+ },
+ {
+  "ten": "mục lục Tổng quan",
+  "dat": true,
+  "so": "tiêu đề ở 137 px, nhãn “Toàn máy”"
+ },
+ {
+  "ten": "điện thoại: mục lục mở, đóng, nhảy tới Chi phí",
+  "dat": true,
+  "so": "429.65625 | 376.71875 | Chi phí"
+ },
+ {
+  "ten": "mục lục Ý tưởng",
+  "dat": true,
+  "so": "tiêu đề ở 138 px, nhãn “Bản dự án dựng lại”"
+ },
+ {
+  "ten": "điện thoại: tô nhóm giá",
+  "dat": true
+ },
+ {
+  "ten": "điện thoại: không lỗi",
+  "dat": true,
+  "so": ""
+ },
+ {
+  "ten": "mục lục Cách chạy",
+  "dat": true,
+  "so": "tiêu đề ở 138 px, nhãn “Kéo thanh trượt để chạy trục”"
+ },
+ {
+  "ten": "mục lục Cấu tạo",
+  "dat": true,
+  "so": "tiêu đề ở 138 px, nhãn “Máy tách rời theo cụm”"
+ },
+ {
+  "ten": "mục lục Gia cứng",
+  "dat": true,
+  "so": "tiêu đề ở 138 px, nhãn “Màu đồng: phần gia cứng cổng máy”"
+ },
+ {
+  "ten": "không có WebGL: còn ảnh và chữ",
+  "dat": true
+ },
+ {
+  "ten": "cỡ 320×640",
+  "dat": true,
+  "so": "{\"ngang\":0,\"tran\":[],\"anh\":[],\"nho\":[],\"chu\":13,\"c\":243,\"loi\":[]}"
+ },
+ {
+  "ten": "mục lục Điện",
+  "dat": true,
+  "so": "tiêu đề ở 138 px, nhãn “Màu đồng: ba động cơ và động cơ quay dao”"
+ },
+ {
+  "ten": "mục lục Tiến độ",
+  "dat": true,
+  "so": "tiêu đề ở 138 px, nhãn “Bản 3D đã duyệt ngày 22/12/2026”"
+ },
+ {
+  "ten": "tắt JavaScript: vẫn đọc được chữ",
+  "dat": true
+ },
+ {
+  "ten": "mục lục Chi phí",
+  "dat": true,
+  "so": "tiêu đề ở 138 px, nhãn “Màu đồng: chi tiết chưa có giá”"
+ },
+ {
+  "ten": "mục lục Rủi ro",
+  "dat": true,
+  "so": "tiêu đề ở 138 px, nhãn “Màu đồng: chi tiết chưa có giá”"
+ },
+ {
+  "ten": "cỡ 360×740",
+  "dat": true,
+  "so": "{\"ngang\":0,\"tran\":[],\"anh\":[],\"nho\":[],\"chu\":13,\"c\":281,\"loi\":[]}"
+ },
+ {
+  "ten": "cỡ 390×844",
+  "dat": true,
+  "so": "{\"ngang\":0,\"tran\":[],\"anh\":[],\"nho\":[],\"chu\":13,\"c\":321,\"loi\":[]}"
+ },
+ {
+  "ten": "cỡ 844×390",
+  "dat": true,
+  "so": "{\"ngang\":0,\"tran\":[],\"anh\":[],\"nho\":[],\"chu\":13,\"c\":334,\"loi\":[]}"
+ },
+ {
+  "ten": "thanh tx kéo hết",
+  "dat": true,
+  "so": "166.96 so với 166.961"
+ },
+ {
+  "ten": "cỡ 768×1024",
+  "dat": true,
+  "so": "{\"ngang\":0,\"tran\":[],\"anh\":[],\"nho\":[],\"chu\":13,\"c\":451,\"loi\":[]}"
+ },
+ {
+  "ten": "cỡ 900×700",
+  "dat": true,
+  "so": "{\"ngang\":0,\"tran\":[],\"anh\":[],\"nho\":[],\"chu\":13,\"c\":644,\"loi\":[]}"
+ },
+ {
+  "ten": "cỡ 1024×768",
+  "dat": true,
+  "so": "{\"ngang\":0,\"tran\":[],\"anh\":[],\"nho\":[],\"chu\":13,\"c\":712,\"loi\":[]}"
+ },
+ {
+  "ten": "cỡ 1180×800",
+  "dat": true,
+  "so": "{\"ngang\":0,\"tran\":[],\"anh\":[],\"nho\":[],\"chu\":13,\"c\":744,\"loi\":[]}"
+ },
+ {
+  "ten": "cỡ 1440×900",
+  "dat": true,
+  "so": "{\"ngang\":0,\"tran\":[],\"anh\":[],\"nho\":[],\"chu\":13,\"c\":844,\"loi\":[]}"
+ },
+ {
+  "ten": "thanh tx về 0",
+  "dat": true,
+  "so": "-133.32 so với -133.32"
+ },
+ {
+  "ten": "tương phản, máy light, trang không đặt",
+  "dat": true,
+  "so": "6.11 tại “Kéo ngang để xoay. Bấm vào máy để xem tê”, nền rgb(243, 244, 244)"
+ },
+ {
+  "ten": "cỡ 1920×1080",
+  "dat": true,
+  "so": "{\"ngang\":0,\"tran\":[],\"anh\":[],\"nho\":[],\"chu\":13,\"c\":1024,\"loi\":[]}"
+ },
+ {
+  "ten": "tương phản, máy dark, trang không đặt",
+  "dat": true,
+  "so": "7.44 tại “Kéo ngang để xoay. Bấm vào máy để xem tê”, nền rgb(21, 24, 26)"
+ },
+ {
+  "ten": "tương phản, máy light, trang dark",
+  "dat": true,
+  "so": "7.44 tại “Kéo ngang để xoay. Bấm vào máy để xem tê”, nền rgb(21, 24, 26)"
+ },
+ {
+  "ten": "tương phản, máy dark, trang light",
+  "dat": true,
+  "so": "6.11 tại “Kéo ngang để xoay. Bấm vào máy để xem tê”, nền rgb(243, 244, 244)"
+ },
+ {
+  "ten": "thanh ty kéo hết",
+  "dat": true,
+  "so": "23.80 so với 23.8"
+ },
+ {
+  "ten": "thanh ty về 0",
+  "dat": true,
+  "so": "-275.70 so với -275.70"
+ },
+ {
+  "ten": "thanh tz kéo hết",
+  "dat": true,
+  "so": "37.77 so với 37.768"
+ },
+ {
+  "ten": "thanh tz về 0",
+  "dat": true,
+  "so": "-30.91 so với -30.91"
+ },
+ {
+  "ten": "chạy thử: trục đi rồi tự dừng",
+  "dat": true,
+  "so": "40.3017291000062 → 32.1747876999928"
+ },
+ {
+  "ten": "bấm Dừng thì trục đứng",
+  "dat": true
+ },
+ {
+  "ten": "thanh Tách rời về 0",
+  "dat": true
+ },
+ {
+  "ten": "tô “Khung và bàn”",
+  "dat": true,
+  "so": "Màu đồng: Khung và bàn"
+ },
+ {
+  "ten": "tô “Cổng máy”",
+  "dat": true,
+  "so": "Màu đồng: Cổng máy"
+ },
+ {
+  "ten": "tô “Xe X”",
+  "dat": true,
+  "so": "Màu đồng: Xe X"
+ },
+ {
+  "ten": "tô “Xe Z”",
+  "dat": true,
+  "so": "Màu đồng: Xe Z"
+ },
+ {
+  "ten": "tô “Động cơ quay dao và dao”",
+  "dat": true,
+  "so": "Màu đồng: Động cơ quay dao và dao"
+ },
+ {
+  "ten": "tô “Vít me và động cơ trục X”",
+  "dat": true,
+  "so": "Màu đồng: Vít me và động cơ trục X"
+ },
+ {
+  "ten": "tô “Vít me và động cơ trục Y”",
+  "dat": true,
+  "so": "Màu đồng: Vít me và động cơ trục Y"
+ },
+ {
+  "ten": "tô “Vít me và động cơ trục Z”",
+  "dat": true,
+  "so": "Màu đồng: Vít me và động cơ trục Z"
+ },
+ {
+  "ten": "tô “Truyền động”",
+  "dat": true,
+  "so": "Màu đồng: Truyền động"
+ },
+ {
+  "ten": "tô “Dẫn hướng”",
+  "dat": true,
+  "so": "Màu đồng: Dẫn hướng"
+ },
+ {
+  "ten": "tô “Điện và điều khiển”",
+  "dat": true,
+  "so": "Thiết bị điện chưa có trong bản 3D"
+ },
+ {
+  "ten": "tô “Động cơ ba trục”",
+  "dat": true,
+  "so": "Màu đồng: Động cơ ba trục"
+ },
+ {
+  "ten": "tô “Động cơ quay dao và dao”",
+  "dat": true,
+  "so": "Màu đồng: Động cơ quay dao và dao"
+ },
+ {
+  "ten": "tô “Nhôm định hình”",
+  "dat": true,
+  "so": "Màu đồng: Nhôm định hình"
+ },
+ {
+  "ten": "tô “Bulông, đai ốc”",
+  "dat": true,
+  "so": "Màu đồng: Bulông, đai ốc"
+ },
+ {
+  "ten": "tô “Chân cao su”",
+  "dat": true,
+  "so": "Màu đồng: Chân cao su"
+ },
+ {
+  "ten": "tô “Chi tiết tự gia công”",
+  "dat": true,
+  "so": "Màu đồng: Chi tiết tự gia công"
+ },
+ {
+  "ten": "bấm lại thì bỏ tô",
+  "dat": true
+ },
+ {
+  "ten": "nút phong-to vẽ lại cảnh",
+  "dat": true
+ },
+ {
+  "ten": "nút thu-nho vẽ lại cảnh",
+  "dat": true
+ },
+ {
+  "ten": "nút goc-dau vẽ lại cảnh",
+  "dat": true
+ },
+ {
+  "ten": "kéo để xoay",
+  "dat": true
+ },
+ {
+  "ten": "bấm vào máy hiện tên cụm",
+  "dat": true,
+  "so": "Khung và bàn"
+ },
+ {
+  "ten": "lăn chuột trên mô hình thì trang cuộn",
+  "dat": true
+ },
+ {
+  "ten": "ảnh lớn 1 mở, đóng, trả chỗ bấm",
+  "dat": true
+ },
+ {
+  "ten": "ảnh lớn 2 mở, đóng, trả chỗ bấm",
+  "dat": true
+ },
+ {
+  "ten": "tự trình bày: sang phần, lăn chuột thì dừng",
+  "dat": true,
+  "so": "Tổng quan → Cách chạy"
+ },
+ {
+  "ten": "phím Tab đầu tiên tới “Tới nội dung”",
+  "dat": true
+ },
+ {
+  "ten": "40 lần Tab đều thấy viền chọn",
+  "dat": true,
+  "so": ""
+ },
+ {
+  "ten": "không lỗi console khi bấm",
+  "dat": true,
+  "so": ""
+ }
+]
