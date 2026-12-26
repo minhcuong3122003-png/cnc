@@ -125,7 +125,7 @@
   const bMp = $('#mo-mp'), hopMp = $('#hop-mp');
   bMp.addEventListener('click', () => {
     if (bMp.dataset.anh) return;                                    // máy không mở được 3D: nút này chỉ xem ảnh lớn
-    const f = document.createElement('iframe'); f.title = 'Trang mô phỏng máy Mini CNC Aluminio'; f.src = 'mophong/index.html#' + (getComputedStyle(document.documentElement).getPropertyValue('--toi').trim() === '1' ? 'dark' : 'light'); $('#khung-mp').append(f); hopMp.showModal();
+    const f = document.createElement('iframe'); f.title = 'Trang mô phỏng máy Mini CNC Aluminio'; f.src = 'mophong/index.html?v=edb9eab8#' + (getComputedStyle(document.documentElement).getPropertyValue('--toi').trim() === '1' ? 'dark' : 'light'); $('#khung-mp').append(f); hopMp.showModal();
   });
   $('#dong-mp').addEventListener('click', () => hopMp.close()); hopMp.addEventListener('close', () => { $('#khung-mp').replaceChildren(); bMp.focus(); });
 
@@ -134,17 +134,20 @@
   theoCuon();
 
   // tải mô hình sau khi chữ đã hiện
-  const nap = src => new Promise((ok, hong) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => hong(new Error('không tải được ' + src)); document.body.append(s); });
+  const nap = src => new Promise((ok, hong) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => hong(Object.assign(new Error('không tải được ' + src), { taiHong: true })); document.body.append(s); });
   (async () => {
     try {
-      nhan('Đang tải mô hình 3D, khoảng 3,9 MB: phần 1 trên 2'); await nap('lib/three.js');
-      nhan('Đang tải mô hình 3D, khoảng 3,9 MB: phần 2 trên 2'); await nap('mohinh.js'); await nap('canh3d.js');
+      nhan('Đang tải mô hình 3D, khoảng 3,9 MB: phần 1 trên 2'); await nap('lib/three.js?v=edb9eab8');
+      nhan('Đang tải mô hình 3D, khoảng 3,9 MB: phần 2 trên 2'); await nap('mohinh.js?v=edb9eab8'); await nap('canh3d.js?v=edb9eab8');
       nhan('Đang dựng mô hình 3D'); await new Promise(r => setTimeout(r, 30));
       const c = $('#khung3d'); c.hidden = false;
       canh = taoCanh(c, cum => { const i = CUM.findIndex(x => x[2].includes(cum)); if (cum) nhan(i >= 0 ? CUM[i][0] : 'Ốc vít nối giữa các cụm'); else nhan(CANH[phan][0]); });
       canh.khiDoiCo = () => { if (gocMoi) canh.nhin(...gocMoi, true); }; $('#anh-cho').hidden = true; $('#nut-canh').hidden = false; hien(true);
       const doiNen = () => hien(true); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', doiNen); new MutationObserver(doiNen).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
       window.CANH = canh;
-    } catch (e) { $('#khung3d').hidden = true; $('#anh-cho').hidden = false; $('.canh').classList.add('hong'); bMp.dataset.anh = 'img/mo_phong.jpg'; bMp.querySelector('span').textContent = 'Xem ảnh lớn'; bMp.addEventListener('click', () => xemAnh(bMp)); $('#nhan').textContent = 'Trình duyệt này không mở được mô hình 3D. Đây là ảnh chụp mô hình.'; console.warn(e); }
+    } catch (e) { $('#khung3d').hidden = true; $('#anh-cho').hidden = false; $('.canh').classList.add('hong'); bMp.dataset.anh = 'img/mo_phong.jpg?v=edb9eab8'; bMp.querySelector('span').textContent = 'Xem ảnh lớn'; bMp.addEventListener('click', () => xemAnh(bMp)); 
+      const coDoHoa = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })();
+      $('#nhan').textContent = (e.taiHong ? 'Chưa tải được mô hình 3D. Hãy kiểm tra mạng rồi tải lại trang.' : !coDoHoa ? 'Trình duyệt này đang tắt đồ họa 3D. Hãy bật tăng tốc đồ họa hoặc mở bằng trình duyệt khác.' : 'Mô hình 3D bị lỗi. Hãy tải lại trang, trên máy tính bấm Ctrl + F5.') + ' Đây là ảnh chụp mô hình.'; console.warn(e);
+    }
   })();
 })();
