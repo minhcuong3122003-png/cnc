@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Mô phỏng Mini CNC</title>
+<meta name="claude:search" content="Trang mô phỏng 3D máy phay CNC mini 3 trục, dựng từ bản CAD thật. Xoay xem máy, ẩn hiện từng cụm, chạy tay X Y Z, dán hoặc mở file G-code, kiểm lỗi quá hành trình và dao chạm bàn, xem đường dao chạy, thử nút dừng khẩn cấp. Giao diện như bảng điều khiển máy, chữ tiếng Việt. Còn gọi là CNC simulator, G-code viewer, GRBL.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>/* trang báo cáo gửi nền sáng hay tối qua #light, #dark */ if (/^#(light|dark)$/.test(location.hash)) document.documentElement.dataset.theme = location.hash.slice(1);</script>
+</head>
+<body>
+<main>
+  <section id="trai" aria-label="Mô hình máy">
+    <div id="canh">
+      <canvas id="khung3d" aria-label="Mô hình 3D của máy, kéo để xoay, lăn chuột để phóng to"></canvas>
+      <p id="nap">Đang nạp mô hình máy (3,1 MB)…</p>
+      <nav id="goc" aria-label="Góc nhìn">
+        <button data-v="chung">Toàn máy</button><button data-v="truoc">Trước</button><button data-v="phai">Phải</button><button data-v="tren">Trên</button><button data-v="dao">Theo dao</button>
+      </nav>
+      <p id="chon" hidden></p>
+      <ul id="mau" aria-label="Màu đường dao"><li class="an">Ăn dao</li><li class="nhanh">Chạy nhanh</li><li class="hong">Đoạn lỗi</li></ul>
+    </div>
+    <div id="chay">
+      <div id="nut">
+        <button id="bChay" class="chinh">Chạy</button><button id="bTam">Tạm dừng</button><button id="bDung">Dừng</button>
+        <label for="boi">Tua<select id="boi"><option>1</option><option>2</option><option>5</option><option>10</option><option>20</option><option>50</option></select>lần</label>
+      </div>
+      <div id="tien"><progress id="thanh" max="1" value="0" aria-label="Tiến độ chương trình"></progress><span id="gio"></span></div>
+      <button id="bKhan" aria-label="Dừng khẩn cấp"><i></i><span>Dừng khẩn cấp<small>phím Esc</small></span></button>
+    </div>
+  </section>
+  <aside>
+    <header><h1>Mô phỏng Mini CNC</h1><p id="tt" role="status"></p></header>
+    <section id="khan" hidden>
+      <h2 id="khanTen"></h2><p id="khanMo"></p><button id="bKhanTiep" class="chinh"></button>
+    </section>
+    <table id="dro"><thead><tr><th>Trục</th><th>Phôi (G54)</th><th>Máy</th><th></th></tr></thead><tbody></tbody></table>
+    <p id="bao" role="alert"></p>
+    <div id="tab" role="tablist"><button role="tab" data-t="ct">Chương trình</button><button role="tab" data-t="tay">Chạy tay</button><button role="tab" data-t="cum">Cụm máy</button><button role="tab" data-t="so">Số liệu</button></div>
+
+    <section id="p-ct" role="tabpanel">
+      <div class="hang file"><label for="mauCT" class="an-chu">Chương trình mẫu</label><select id="mauCT"></select><label class="nut" for="file">Mở file<input id="file" type="file" accept=".nc,.gcode,.ngc,.tap,.cnc,.txt"></label></div>
+      <div id="soan"><div id="vach" hidden></div><pre id="le" aria-hidden="true"></pre><textarea id="ma" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="Chương trình G-code, dán vào đây"></textarea></div>
+      <div id="kq" aria-live="polite"></div>
+    </section>
+
+    <section id="p-tay" role="tabpanel" hidden>
+      <fieldset id="buoc"><legend>Mỗi lần bấm đi</legend></fieldset>
+      <div id="jog">
+        <button data-j="1+" style="grid-area:yc">Y+<small>ra sau</small></button><button data-j="0-" style="grid-area:xt">X−<small>trái</small></button><button data-j="0+" style="grid-area:xc">X+<small>phải</small></button><button data-j="1-" style="grid-area:yt">Y−<small>ra trước</small></button>
+        <button data-j="2+" style="grid-area:zc">Z+<small>lên</small></button><button data-j="2-" style="grid-area:zt">Z−<small>xuống</small></button>
+      </div>
+      <p class="nho">Bàn phím: phím mũi tên chạy X, Y. Page Up, Page Down chạy Z.</p>
+      <div class="hang"><button id="bGoc">Về gốc máy</button><button id="bDat0">Đặt gốc phôi tại đây</button></div>
+      <label class="hop"><input type="checkbox" id="sp"> Spindle quay</label>
+      <p class="nho">Trong chương trình, M3 bật spindle; M5, M30, nút Dừng và dừng khẩn cấp thì tắt. Tạm dừng thì spindle vẫn quay. Tốc độ chỉnh bằng núm, số S không đổi được. Rơ-le của mạch này chưa thử trên thiết bị thật.</p>
+    </section>
+
+    <section id="p-cum" role="tabpanel" hidden>
+      <p class="nho">Bấm vào máy để xem tên chi tiết. Bỏ dấu chọn để ẩn cụm.</p>
+      <ul id="cum"></ul>
+      <button id="bHien">Hiện tất cả</button>
+    </section>
+
+    <section id="p-so" role="tabpanel" hidden>
+      <table id="so"><thead><tr><th>Số liệu và nguồn</th><th>Giá trị</th></tr></thead><tbody></tbody></table>
+      <h2>Trang này không thể hiện</h2>
+      <p>Lực cắt, rung, gãy dao, độ võng của máy, mất bước, thời gian tăng giảm tốc, và phôi bị cắt đi. Trang chỉ biết mặt bàn: dao đâm vào phôi, đồ kẹp hay thân máy sẽ không được báo. Chạy êm ở đây chưa có nghĩa là an toàn trên máy thật.</p>
+      <p>G-code được hiểu theo <a href="https://github.com/gnea/grbl/blob/master/grbl/gcode.c" target="_blank" rel="noopener">mã nguồn GRBL 1.1</a>.</p>
+    </section>
+  </aside>
+</main>
+<script src="cauhinh.js"></script>
+<script src="gcode.js"></script>
+<script src="chuongtrinh.js"></script>
+<script src="../lib/three.js"></script>
+<script src="../mohinh.js"></script>
+<script src="may.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

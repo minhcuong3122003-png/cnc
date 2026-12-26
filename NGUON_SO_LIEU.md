@@ -187,7 +187,7 @@ Cột "Trên trang" là chữ có thật trên trang. Cột "Câu trong nguồn"
 | `img/may.webp` | Chụp từ chính cảnh 3D của trang |
 | `img/bv_bo_tri.webp` | `banve/CNC-GA-01.PDF`, xuất từ `banve/CNC-GA-01.SLDDRW`. Lập bằng SolidWorks từ `m3/M3_TopAssembly.SLDASM` mở chỉ đọc |
 | `img/bv_mach.webp`, `bv_tong_quan`, `bv_khoi_1`, `bv_khoi_2_3`, `bv_khoi_4_5`, `bv_khoi_6_7`, `bv_ky_hieu_hinh`, `bv_ky_hieu_chu` | Hình cùng tên trong `m3a/img/` (`bv_mach` là `mach_toan_bo`), đổi sang webp không mất nét |
-| `mohinh.js` | Xuất từ `m3/M3_TopAssembly.SLDASM` ngày 25/12/2026 bằng các script trong `cad/`: 568 chi tiết, 85 loại lưới. Bản `m3b/mohinh.js` vẫn là bản cũ 420 chi tiết |
+| `mohinh.js` | Xuất từ `m3/M3_TopAssembly.SLDASM` ngày 26/12/2026 bằng các script trong `cad/`: 728 chi tiết, 118 loại lưới. `m3b/mohinh.js` là cùng một file |
 | `lib/three.js` | Chép nguyên từ `m3b/`. Giấy phép MIT, xem `lib/three.LICENSE.txt` |
 | `mophong/` | Chép từ `m3b/` bằng `kiem/chep_mo_phong.py` |
 
@@ -195,9 +195,6 @@ Không dùng ảnh từ trang bán hàng.
 
 Bản `mophong/` khác `m3b/` ở các chỗ sau:
 
-- Dùng CAD M3 mới: mô hình 568 chi tiết, chỗ đứng của mũi dao, vị trí sáu công tắc và khoảng chạy giữa hai công tắc. `m3b/` chưa cập nhật.
-
 - Cột nguồn trong thẻ "Số liệu" đổi mã mốc và đường dẫn file (ví dụ "M3a mục 5") thành lời dễ hiểu. Nhãn GIẢ ĐỊNH, ƯỚC LƯỢNG giữ nguyên.
 - Thẻ "Cụm máy" bỏ tên file CAD.
 - Dùng chung `mohinh.js`, `lib/three.js` với trang báo cáo. Nền sáng hay tối theo trang báo cáo.
-- Điện thoại xoay ngang: khung 3D cuộn theo trang. Ở bản `m3b/` khung này ghim lại và che bảng điều khiển.
