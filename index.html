@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Dự án Mini CNC Aluminio</title>
-<meta name="claude:search" content="Trang giới thiệu dự án chế tạo máy phay CNC mini khung nhôm, dành cho người góp vốn. Mô hình 3D xoay và tách rời được, chạy thử 3 trục, phần đã xong và chưa làm, chi phí linh kiện theo từng nhóm, phần còn thiếu giá, rủi ro kỹ thuật, nguồn thiết kế trên GrabCAD. Còn gọi là báo cáo dự án, pitch, CNC router.">
+<meta name="claude:search" content="Trang giới thiệu dự án chế tạo máy phay CNC mini khung nhôm, dành cho người góp vốn. Mô hình 3D xoay và tách rời được, chạy thử 3 trục, kèm trang mô phỏng máy chạy chương trình gia công, phần đã xong và chưa làm, chi phí linh kiện theo từng nhóm, danh sách vật tư (BOM) có giá và nơi bán, bản vẽ bố trí chung và bản vẽ mạch điện, phần còn thiếu giá, rủi ro kỹ thuật, nguồn thiết kế trên GrabCAD. Còn gọi là báo cáo dự án, pitch, CNC router.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap">
@@ -19,11 +19,14 @@
     <a href="#tong-quan">Tổng quan</a>
     <a href="#y-tuong">Ý tưởng</a>
     <a href="#cach-chay">Cách chạy</a>
+    <a href="#mo-phong">Mô phỏng</a>
     <a href="#cau-tao">Cấu tạo</a>
     <a href="#gia-cung">Gia cứng</a>
     <a href="#dien">Điện</a>
+    <a href="#ban-ve">Bản vẽ</a>
     <a href="#tien-do">Tiến độ</a>
     <a href="#chi-phi">Chi phí</a>
+    <a href="#vat-tu">Vật tư</a>
     <a href="#rui-ro">Rủi ro</a>
   </nav>
   <button type="button" class="nut dong" id="tu-trinh-bay" aria-pressed="false">Tự trình bày</button>
@@ -33,7 +36,7 @@
   <section class="canh" aria-label="Mô hình 3D của máy">
     <img id="anh-cho" src="img/may.webp" width="1200" height="1200" alt="Mô hình 3D máy phay CNC mini: bàn máy có rãnh, cổng máy hai tấm hông và dao phay ở giữa" fetchpriority="high">
     <canvas id="khung3d" role="img" aria-label="Mô hình 3D của máy, kéo ngang để xoay" hidden></canvas>
-    <p id="nhan" role="status">Đang tải mô hình 3D, khoảng 2,6 MB</p>
+    <p id="nhan" role="status">Đang tải mô hình 3D, khoảng 3,9 MB</p>
     <div class="dieu-khien" id="nut-canh" hidden>
       <p class="goi-y">Kéo ngang để xoay. Bấm vào máy để xem tên cụm.</p>
       <button type="button" class="nut" id="thu-nho" aria-label="Thu nhỏ mô hình">−</button>
@@ -47,19 +50,19 @@
       <h1>Dự án chế tạo máy phay CNC mini khung nhôm</h1>
       <p class="mo-dau">Máy phay CNC dùng một lưỡi dao quay chạy theo lệnh máy tính để cắt vật liệu thành hình mong muốn. Chiếc máy này dự định phay chủ yếu nhôm và đồng.</p>
       <p>Dự án lấy một thiết kế có sẵn trên trang GrabCAD, sửa những chỗ chưa lắp được, rồi chọn linh kiện đang bán ở Việt Nam để tự chế tạo.</p>
-      <p class="hien-trang"><strong>Hiện trạng ngày 25/12/2026:</strong> bản 3D, sơ đồ mạch điện và trang mô phỏng đã làm xong trên máy tính. Máy thật chưa được chế tạo. Mạch điện chưa thử trên thiết bị thật.</p>
+      <p class="hien-trang"><strong>Hiện trạng ngày 26/12/2026:</strong> bản 3D, sơ đồ mạch điện và trang mô phỏng đã làm trên máy tính. Máy thật chưa được chế tạo. Mạch điện chưa thử trên thiết bị thật. Bản 3D đã duyệt xong, sẽ sửa lại một lần nữa sau khi mua linh kiện và đo hàng thật. <a href="#rui-ro">Xem rủi ro</a></p>
       <dl class="so-chinh">
         <div class="to">
           <dt>Linh kiện đã có giá</dt>
-          <dd><b>9.782.063&nbsp;đ</b><span>Chưa phải tổng chi phí. Nhôm tấm, tiền cắt và vài món khác chưa có giá. <a href="#chi-phi">Xem chi phí</a></span></dd>
+          <dd><b>11.032.958&nbsp;đ</b><span>Chưa phải tổng chi phí. Nhôm tấm, tiền cắt và vài món khác chưa có giá. <a href="#chi-phi">Xem chi phí</a></span></dd>
         </div>
         <div>
           <dt>Vùng chạy</dt>
-          <dd><b>300,3 × 299,5 × 82&nbsp;mm</b><span>Ngang, trước sau, lên xuống. Đo trên bản 3D.</span></dd>
+          <dd><b>300,3 × 299,5 × 82&nbsp;mm</b><span>Ngang, trước sau, lên xuống. Đo trên bản 3D. Giữa hai công tắc hành trình còn 297,3 × 297,3 × 79,41&nbsp;mm.</span></dd>
         </div>
         <div>
           <dt>Bản 3D</dt>
-          <dd><b>420&nbsp;chi tiết</b><span>Đã lắp thử đủ trên máy tính, tính cả ốc vít.</span></dd>
+          <dd><b>728&nbsp;chi tiết</b><span>Đã lắp trên máy tính, tính cả ốc vít và tủ điều khiển đặt cạnh máy.</span></dd>
         </div>
         <div>
           <dt>Tiền còn thiếu</dt>
@@ -77,8 +80,8 @@
           <figcaption>Bản gốc của tác giả. File tải về thiếu 12 con trượt, dự án dựng bù để đo.</figcaption>
         </figure>
         <figure>
-          <img src="img/ban_du_an.jpg" width="620" height="613" loading="lazy" alt="Bản 3D dự án dựng lại, cổng máy có thêm thanh nhôm dẹt phía trên">
-          <figcaption>Bản dự án dựng lại. Cổng máy dày hơn, mặt bàn đổi thành 5 thanh có rãnh.</figcaption>
+          <img src="img/ban_du_an.jpg" width="800" height="800" loading="lazy" alt="Bản 3D dự án dựng lại: cổng máy có thanh nhôm dẹt phía trên, hộp nút màu vàng gắn ở mặt trước, máy đứng trên bốn chân chỉnh được">
+          <figcaption>Bản dự án dựng lại. Cổng máy dày hơn, mặt bàn đổi thành 5 thanh có rãnh. Hộp nút màu vàng và các công tắc màu xanh là phần mới thêm.</figcaption>
         </figure>
       </div>
       <h3>Dự án đã làm thêm</h3>
@@ -86,9 +89,14 @@
         <li>Đo và kiểm bản gốc, tìm ra 6 lỗi mối ghép, ví dụ vít quá dài hoặc đầu vít chạm nhau.</li>
         <li>Lắp lại toàn bộ bản 3D theo từng cụm. SolidWorks, phần mềm thiết kế 3D, không còn báo mối ghép lỗi.</li>
         <li>Tính lại độ cứng và gia cứng cổng máy.</li>
+        <li>Thêm hộp nút, sáu công tắc hành trình và chỗ gá. Nâng động cơ quay dao 26&nbsp;mm, dao vẽ trong bản 3D không còn chạm bàn.</li>
+        <li>Dựng tủ điều khiển đặt cạnh máy, có đủ thiết bị bên trong. Thay chân cao su bằng bốn chân vặn được để chỉnh máy cho cân.</li>
+        <li>Thêm bốn thanh đỡ dưới mặt bàn. Đổi gá kẹp và cọc đỡ động cơ sang hàng bán sẵn.</li>
+        <li>Thêm rơ-le, tức công tắc điều khiển bằng điện, để chương trình tự bật và tắt được dao.</li>
         <li>Chọn mã linh kiện, ghi giá và nơi mua. Vẽ mạch điện. Làm trang mô phỏng.</li>
+        <li>Lập sổ rủi ro trước khi mua hàng.</li>
       </ul>
-      <p class="ghi-chu">Tên tác giả và giấy phép của thiết kế gốc: CHƯA XÁC MINH. Mô hình ray và con trượt lấy từ người dùng proma trên GrabCAD.</p>
+      <p class="ghi-chu">Tên tác giả và giấy phép của thiết kế gốc: CHƯA XÁC MINH. Mô hình ray và con trượt lấy từ người dùng proma, mô hình công tắc hành trình lấy từ Mateusz Miksza, đều trên GrabCAD.</p>
     </section>
 
     <section id="cach-chay">
@@ -99,31 +107,43 @@
         <input type="range" id="tx" min="0" max="300.278" step="any" value="133.317">
         <label for="ty"><b>Trục Y</b> ra trước, ra sau</label><output for="ty" id="oy">275,7&nbsp;mm</output>
         <input type="range" id="ty" min="0" max="299.5" step="any" value="275.7">
-        <label for="tz"><b>Trục Z</b> mũi dao cao hơn mặt bàn</label><output for="tz" id="oz">30,9&nbsp;mm</output>
-        <input type="range" id="tz" min="0" max="68.674" step="any" value="30.906">
+        <label for="tz"><b>Trục Z</b> mũi dao cao hơn mặt bàn</label><output for="tz" id="oz">56,9&nbsp;mm</output>
+        <input type="range" id="tz" min="12.674" max="94.674" step="any" value="56.906">
       </div>
       <button type="button" class="nut" id="chay-thu" aria-pressed="false">Chạy thử cả ba trục</button>
-      <p>Mũi dao lên cao nhất 68,7&nbsp;mm so với mặt bàn. Vật cần phay và đồ kẹp phải nằm gọn dưới mức này.</p>
+      <p>Với con dao vẽ trong bản 3D, mũi dao chạy trong khoảng 12,7 đến 94,7&nbsp;mm trên mặt bàn. Vật cần phay và đồ kẹp phải nằm gọn dưới mức cao nhất. Dao dài hay ngắn hơn thì nâng hoặc hạ động cơ quay dao trong gá kẹp để chỉnh lại.</p>
+    </section>
+
+    <section id="mo-phong">
+      <h2>Cho máy chạy thử trên trang mô phỏng</h2>
+      <p>Máy thật chưa có, nên dự án làm một trang mô phỏng từ chính bản 3D. Trang đọc chương trình gia công rồi cho máy chạy theo từng dòng lệnh.</p>
       <figure>
-        <button type="button" class="phong-anh" data-anh="img/mo_phong.jpg"><img src="img/mo_phong.jpg" width="1440" height="900" loading="lazy" alt="Trang mô phỏng: mô hình máy bên trái đang vẽ đường dao màu xanh, bảng tọa độ và chương trình bên phải"><span>Xem ảnh lớn</span></button>
-        <figcaption>Trang mô phỏng riêng của dự án đọc chương trình gia công, vẽ đường dao và báo khi dao chạy quá vùng cho phép. Nó chưa tính lực cắt, rung và độ võng của máy.</figcaption>
+        <button type="button" class="phong-anh" id="mo-mp"><img src="img/mo_phong.jpg" width="1440" height="900" loading="lazy" alt="Máy đang chạy một chương trình mẫu, đường dao màu xanh nằm trên mặt bàn"><span>Mở trang mô phỏng</span></button>
+        <figcaption>Ảnh chụp lúc chạy một chương trình mẫu. Đường xanh là đường dao cắt.</figcaption>
       </figure>
+      <h3>Cách thử nhanh</h3>
+      <ul>
+        <li>Bấm <b>Chạy</b> để xem máy chạy chương trình mẫu có sẵn.</li>
+        <li>Mở thẻ <b>Chạy tay</b> rồi bấm X, Y, Z để tự đưa dao đi từng bước.</li>
+        <li>Chọn chương trình mẫu <b>Ví dụ có lỗi</b> để xem trang báo khi dao chạy quá vùng cho phép.</li>
+      </ul>
+      <p class="ghi-chu">Trang mô phỏng chưa tính lực cắt, rung và độ võng của máy. Chạy êm ở đó chưa có nghĩa là an toàn trên máy thật.</p>
     </section>
 
     <section id="cau-tao">
-      <h2>Máy gồm tám phần chính</h2>
-      <p>Kéo thanh để tách máy ra. Bấm vào một phần để tô màu phần đó trên mô hình.</p>
+      <h2>Máy gồm chín phần chính và một tủ điều khiển</h2>
+      <p>Kéo thanh để tách máy ra. Bấm vào một phần để tô màu phần đó trên mô hình. Bấm Tủ điều khiển để xem bên trong tủ.</p>
       <div class="truc">
         <label for="tach"><b>Tách rời</b></label><output for="tach" id="otach">100%</output>
         <input type="range" id="tach" min="0" max="100" step="1" value="100">
       </div>
       <ul class="chon" id="ds-cum"></ul>
-      <p class="ghi-chu">Khi máy tách rời, mô hình ẩn các ốc vít nối giữa các cụm.</p>
+      <p class="ghi-chu">Khi máy tách rời, mô hình ẩn tủ điều khiển và các ốc vít nối giữa các cụm.</p>
     </section>
 
     <section id="gia-cung">
       <h2>Cổng máy gốc quá mềm, bản 3D đã gia cứng</h2>
-      <p>Cổng máy là khung đứng mang dao. Khi dao cắt, vật liệu đẩy ngược lại và cổng máy bị cong. Dự án đặt mức cho phép: mũi dao lệch không quá 0,03&nbsp;mm khi bị đẩy bằng lực lớn nhất theo tính toán, 145,9&nbsp;N.</p>
+      <p>Cổng máy là khung đứng mang dao. Khi dao cắt, vật liệu đẩy ngược lại và cổng máy bị cong. Dự án đặt mức cho phép: mũi dao lệch không quá 0,03&nbsp;mm khi bị đẩy ngang bằng lực 145,9&nbsp;N. Khi phay nhẹ, bài tính cho lực cắt chỉ khoảng 6 đến 22&nbsp;N.</p>
       <figure class="do-lech">
         <figcaption>Độ lệch mũi dao theo hướng trước sau, tính tay</figcaption>
         <div class="hang" style="--a:.6813;--b:.8314"><span>Bản gốc</span><i aria-hidden="true"></i><b>0,531 đến 2,116&nbsp;mm</b></div>
@@ -132,7 +152,7 @@
         <p class="ghi-chu">Đường đứng là mức cho phép 0,03&nbsp;mm. Mỗi vạch trên thước lớn gấp 10 lần vạch trước.</p>
       </figure>
       <p>Cách làm: bắt thêm hai thanh nhôm dẹt dày 12&nbsp;mm dọc cổng máy và nới hai tấm hông rộng thêm 60&nbsp;mm. Các chi tiết này đang có màu đồng trên mô hình.</p>
-      <p class="ghi-chu">Các số này do tính tay, chưa đo trên máy thật. Theo hướng trái phải, tính tay ra 0,021 đến 0,083&nbsp;mm, tức là có thể vượt 0,03&nbsp;mm. Hướng này CHƯA XÁC MINH.</p>
+      <p class="ghi-chu">Các số này do tính tay, chưa đo trên máy thật. Bài tính chưa kể bốn rãnh bắt công tắc và hai lỗ luồn dây mới thêm trên thanh dẹt phía trên. Theo hướng trái phải, tính tay ra 0,021 đến 0,083&nbsp;mm, tức là có thể vượt 0,03&nbsp;mm. Hướng này CHƯA XÁC MINH.</p>
     </section>
 
     <section id="dien">
@@ -143,28 +163,62 @@
         <li><b>Bộ điều khiển</b> Arduino Nano chạy GRBL, phần mềm điều khiển máy CNC, đổi lệnh thành xung điện.</li>
         <li><b>Ba mạch công suất</b> TB6600 nhận xung và quay ba động cơ X,&nbsp;Y,&nbsp;Z.</li>
       </ol>
-      <p>Nút dừng khẩn cấp cắt điện cả động cơ và dao bằng mạch điện, không đi qua phần mềm. Sáu công tắc hành trình báo khi một trục chạy tới đầu mút.</p>
+      <p>Nút dừng khẩn cấp cắt điện cả động cơ và dao bằng mạch điện, không đi qua phần mềm. Sáu công tắc hành trình báo trước khi một trục chạm đầu mút. Mỗi công tắc trượt được 10&nbsp;mm để chỉnh chỗ dừng.</p>
+      <p>Hộp nút gắn ở mặt trước máy. Các thiết bị còn lại nằm trong tủ điều khiển cao 600&nbsp;mm, rộng 400&nbsp;mm, sâu 180&nbsp;mm, đặt cách bên phải máy 104&nbsp;mm. Mô hình 3D đang mở cửa tủ để thấy bên trong.</p>
+      <p>Khi hai bộ nguồn chạy đầy tải, tủ sinh khoảng 166&nbsp;W nhiệt nên phải có quạt. Theo bài tính, quạt đã chọn đủ mát nhưng dư ít. Lưu lượng gió của đúng mã quạt này CHƯA XÁC MINH.</p>
       <figure>
-        <button type="button" class="phong-anh" data-anh="img/so_do_khoi.png"><img src="img/so_do_khoi.png" width="1612" height="1269" loading="lazy" alt="Sơ đồ khối mạch điện: điện lưới, nguồn 24&nbsp;V, nguồn 48&nbsp;V, bộ điều khiển, ba mạch công suất, ba động cơ và spindle"><span>Xem ảnh lớn</span></button>
-        <figcaption>Sơ đồ khối của mạch. Phần mềm KiCad kiểm bản vẽ: 0 lỗi, 0 cảnh báo. Cả 49 đường nối khớp với danh sách lập riêng.</figcaption>
+        <button type="button" class="phong-anh" data-anh="img/so_do_khoi.png"><img src="img/so_do_khoi.png" width="1611" height="1269" loading="lazy" alt="Sơ đồ khối mạch điện: điện lưới, nguồn 24&nbsp;V, nguồn 48&nbsp;V, bộ điều khiển, ba mạch công suất, ba động cơ và spindle"><span>Xem ảnh lớn</span></button>
+        <figcaption>Sơ đồ khối của mạch. Phần mềm KiCad kiểm bản vẽ: 0 lỗi, 0 cảnh báo. Cả 51 đường nối khớp với danh sách lập riêng.</figcaption>
       </figure>
-      <p>Tốc độ quay của dao chỉnh bằng núm vặn. Chương trình gia công không tự bật, tắt hay đổi tốc độ dao được.</p>
-      <p class="ghi-chu">Phần điện 220&nbsp;V phải có người có chuyên môn điện kiểm trước khi đóng điện lần đầu.</p>
+      <p>Tốc độ quay của dao chỉnh bằng núm vặn. Chương trình gia công bật và tắt dao qua một rơ-le trong tủ. Theo mạch đã vẽ, dao cũng tự tắt khi chạy hết chương trình, khi máy báo động, khi mất nguồn 24&nbsp;V và khi rút cáp USB. Phần này chưa thử.</p>
+      <p>Rơ-le không phải thiết bị an toàn. Khi bấm tạm dừng, khi máy tính treo mà cáp USB vẫn có điện, hoặc khi rơ-le bị dính, dao vẫn quay. Trước khi chạm vào dao vẫn phải tắt công tắc riêng của dao rồi chờ dao đứng hẳn.</p>
+      <p class="ghi-chu">Phần điện 220&nbsp;V có thể gây chết người. Bản vẽ mạch ghi phải có người có chuyên môn điện kiểm trước khi đóng điện lần đầu. Dự án chọn tự đấu và tự kiểm theo phiếu tám bước, sổ rủi ro vẫn khuyên nhờ thợ điện kiểm một lần.</p>
+    </section>
+
+    <section id="ban-ve">
+      <h2>Bản vẽ: có bố trí chung và mạch điện, chưa có bản gia công</h2>
+      <p>Bấm vào một bản vẽ để xem lớn, rồi phóng to chỗ cần đọc.</p>
+      <h3>Cơ khí</h3>
+      <p>Trên bản 3D, máy rộng 591,3&nbsp;mm, sâu 714&nbsp;mm và cao 505,8&nbsp;mm, tính cả động cơ, hộp nút và bốn chân chỉnh. Kể cả tủ điều khiển đứng cạnh thì rộng 1131,6&nbsp;mm.</p>
+      <figure>
+        <button type="button" class="phong-anh" data-anh="img/bv_bo_tri.webp"><img src="img/bv_bo_tri.webp" width="3275" height="2315" loading="lazy" alt="Bản vẽ bố trí chung của máy: hình nhìn từ trước, từ trái, từ trên, hình phối cảnh và một hình máy đứng cạnh tủ điều khiển, có kích thước tổng thể"><span>Xem bản vẽ lớn</span></button>
+        <figcaption>Bố trí chung, tờ CNC-GA-01, khổ A2, tỉ lệ 1:4, lấy từ bản 3D ngày 26/12/2026. Chữ trên tờ này là tiếng Anh.</figcaption>
+      </figure>
+      <p class="ghi-chu">Tờ này chỉ để xem kích thước tổng thể. Bản vẽ gia công từng chi tiết chưa làm.</p>
+      <h3>Điện</h3>
+      <figure>
+        <button type="button" class="phong-anh" data-anh="img/bv_mach.webp"><img src="img/bv_mach.webp" width="3199" height="2262" loading="lazy" alt="Mạch nguyên lý điện của máy, chia thành bảy khối: điện lưới, nguồn, động cơ quay dao, báo mất điện, công tắc hành trình, bộ điều khiển, ba động cơ trục"><span>Xem bản vẽ lớn</span></button>
+        <figcaption>Mạch nguyên lý toàn bộ, khổ A2, chia thành bảy khối. Mạch chưa thử trên thiết bị thật.</figcaption>
+      </figure>
+      <p>Tám hình dưới đây đi từng phần của mạch:</p>
+      <ul class="ds-bv">
+        <li><button type="button" data-anh="img/bv_tong_quan.webp"><img src="img/bv_tong_quan.webp" width="1252" height="762" loading="lazy" alt=""><span><b>Tổng quan</b><small>Mỗi phần mạch làm việc gì, và thứ tự bật máy.</small></span></button></li>
+        <li><button type="button" data-anh="img/so_do_khoi.png"><img src="img/so_do_khoi.png" width="1611" height="1269" loading="lazy" alt=""><span><b>Sơ đồ khối</b><small>Điện và tín hiệu đi từ đâu tới đâu.</small></span></button></li>
+        <li><button type="button" data-anh="img/bv_khoi_1.webp"><img src="img/bv_khoi_1.webp" width="1199" height="857" loading="lazy" alt=""><span><b>Khối 1</b><small>Điện lưới 220&nbsp;V, chống giật, nút dừng khẩn cấp và nút chạy.</small></span></button></li>
+        <li><button type="button" data-anh="img/bv_khoi_2_3.webp"><img src="img/bv_khoi_2_3.webp" width="1857" height="857" loading="lazy" alt=""><span><b>Khối 2 và 3</b><small>Nguồn 24&nbsp;V, nguồn 48&nbsp;V, rơ-le và động cơ quay dao.</small></span></button></li>
+        <li><button type="button" data-anh="img/bv_khoi_4_5.webp"><img src="img/bv_khoi_4_5.webp" width="1199" height="1241" loading="lazy" alt=""><span><b>Khối 4 và 5</b><small>Báo mất điện 24&nbsp;V và sáu công tắc hành trình.</small></span></button></li>
+        <li><button type="button" data-anh="img/bv_khoi_6_7.webp"><img src="img/bv_khoi_6_7.webp" width="1857" height="1241" loading="lazy" alt=""><span><b>Khối 6 và 7</b><small>Bộ điều khiển, ba mạch công suất và ba động cơ trục.</small></span></button></li>
+        <li><button type="button" data-anh="img/bv_ky_hieu_hinh.webp"><img src="img/bv_ky_hieu_hinh.webp" width="1123" height="1196" loading="lazy" alt=""><span><b>Ký hiệu hình vẽ</b><small>Mỗi hình trên mạch là món nào.</small></span></button></li>
+        <li><button type="button" data-anh="img/bv_ky_hieu_chu.webp"><img src="img/bv_ky_hieu_chu.webp" width="1611" height="465" loading="lazy" alt=""><span><b>Ký hiệu chữ và tên dây</b><small>Cách đọc mã thiết bị và tên dây.</small></span></button></li>
+      </ul>
     </section>
 
     <section id="tien-do">
-      <h2>Bản 3D và mạch điện đã vẽ xong, máy thật chưa bắt đầu làm</h2>
+      <h2>Bản 3D và mạch điện đã vẽ, máy thật chưa bắt đầu làm</h2>
       <h3>Đã làm trên máy tính</h3>
       <ol class="moc">
         <li data-tt="xong"><b>Phân tích thiết kế gốc</b><span>Xong 17/12/2026</span></li>
         <li data-tt="xong"><b>Chọn linh kiện, tra giá</b><span>Xong 17/12/2026, thêm phần điện 22/12/2026</span></li>
         <li data-tt="xong"><b>Dựng lại bản 3D</b><span>Xong, duyệt 22/12/2026</span></li>
         <li data-tt="xong"><b>Vẽ mạch điện</b><span>Xong, tạm duyệt 25/12/2026</span></li>
-        <li data-tt="cho"><b>Trang mô phỏng</b><span>Làm xong 22/12/2026, đang chờ duyệt</span></li>
+        <li data-tt="xong"><b>Trang mô phỏng</b><span>Xong, duyệt 25/12/2026</span></li>
+        <li data-tt="xong"><b>Thêm chỗ gá thiết bị điện, công tắc chỉnh được, nâng động cơ quay dao</b><span>Xong, duyệt 25/12/2026</span></li>
+        <li data-tt="xong"><b>Lập sổ rủi ro</b><span>Lập 25/12/2026, phần lớn rủi ro chưa xử lý xong</span></li>
+        <li data-tt="xong"><b>Dựng tủ điều khiển, thay chân máy</b><span>Xong, duyệt 26/12/2026</span></li>
+        <li data-tt="xong"><b>Gia cố mặt bàn, thu gọn công tắc, đổi sang đồ mua sẵn, thêm rơ-le tắt dao</b><span>Xong, duyệt 26/12/2026</span></li>
       </ol>
       <h3>Còn lại để có máy thật</h3>
       <ol class="moc">
-        <li><b>Thêm chỗ gá thiết bị điện vào bản 3D</b><span>Chưa làm</span></li>
         <li data-tt="cho"><b>Bản vẽ gia công</b><span>Đang chờ chủ dự án cho bắt đầu</span></li>
         <li><b>Mua linh kiện, gia công chi tiết</b><span>Chưa làm</span></li>
         <li><b>Lắp phần cơ khí</b><span>Chưa làm</span></li>
@@ -175,43 +229,61 @@
     </section>
 
     <section id="chi-phi">
-      <h2>Linh kiện đã có giá: <span>9.782.063&nbsp;đ</span></h2>
-      <p class="chua-gom"><strong>Đây chưa phải tổng chi phí.</strong> Số này chưa gồm nhôm tấm và tiền cắt các chi tiết tự gia công, dây điện, hộp điện, phích cắm, một loại long đền và phí giao hàng trong nước.</p>
-      <p>Cơ khí 8.075.131&nbsp;đ, tra giá ngày 17/12/2026. Điện 1.706.932&nbsp;đ, tra giá ngày 22/12/2026. Giá đọc trên trang của người bán và có thể đã đổi.</p>
-      <p>Bấm vào một nhóm để tô màu các chi tiết của nhóm đó trên mô hình.</p>
+      <h2>Linh kiện đã có giá: <span>11.032.958&nbsp;đ</span></h2>
+      <p class="chua-gom"><strong>Đây chưa phải tổng chi phí.</strong> Số này chưa gồm nhôm tấm và tiền cắt các chi tiết tự gia công, dây điện, đầu cốt, phích cắm, một loại long đền và phí giao hàng trong nước.</p>
+      <p>Cơ khí 8.794.464&nbsp;đ, tra giá ngày 17/12/2026. Điện 2.238.494&nbsp;đ, tra giá ngày 22/12/2026. Các món thêm sau, như chân tăng chỉnh, tủ điều khiển và rơ-le, tra ngày 25 và 26/12/2026. Giá đọc trên trang của người bán và có thể đã đổi.</p>
+      <p>Bấm vào một nhóm để tô màu các chi tiết của nhóm đó trên mô hình. Từng món nằm ở <a href="#vat-tu">danh sách vật tư</a>.</p>
       <ul class="cot" id="ds-gia"></ul>
       <p id="gom" class="ghi-chu" role="status"></p>
-      <p>Nhóm tự gia công chưa có giá vì xưởng cần bản vẽ mới báo giá được, mà bản vẽ gia công chưa làm. Danh sách vật tư cũng chưa có dòng nào cho mũi khoan, mũi taro (dụng cụ cắt ren) và đồ kẹp phôi.</p>
+      <p>Nhóm tự gia công chưa có giá vì xưởng cần bản vẽ mới báo giá được, mà bản vẽ gia công chưa làm. Danh sách vật tư cũng chưa có mũi khoan, mũi taro (dụng cụ cắt ren), đồ kẹp phôi, tấm lót, dao dự phòng, hộp che máy và bình chữa cháy.</p>
+    </section>
+
+    <section id="vat-tu">
+      <h2>Danh sách vật tư: 117&nbsp;dòng, 22&nbsp;dòng chưa có giá</h2>
+      <p>Chưa mua món nào. Mở một nhóm để xem từng món, giá và nơi bán. Nhóm đang mở được tô màu trên mô hình.</p>
+      <p class="ghi-chu">Kích thước tính bằng mm. Có món tiền cao hơn số lượng nhân đơn giá, vì nơi bán chỉ bán theo gói, theo thanh hoặc có số lượng tối thiểu.</p>
+      <div id="ds-vt"></div>
+      <noscript><p>Danh sách này cần JavaScript để hiện ra.</p></noscript>
     </section>
 
     <section id="rui-ro">
       <h2>Phần còn thiếu và rủi ro</h2>
-      <p>Bốn điểm đầu liên quan trực tiếp tới việc góp vốn. Các điểm sau là rủi ro kỹ thuật.</p>
+      <p>Sổ rủi ro của dự án có 47 mục, trong đó 13 mục ở mức cao. Trang này nêu những mục ảnh hưởng nhiều nhất tới tiền và tới việc làm ra máy. Bốn điểm đầu liên quan trực tiếp tới việc góp vốn.</p>
       <ol class="rui-ro">
-        <li><h3>Chưa biết tổng chi phí</h3><p>16 loại chi tiết tự gia công chưa có báo giá, trong đó có hai tấm hông, hai thanh gia cứng và năm thanh mặt bàn.</p><p class="xu-ly"><b>Cần làm:</b> vẽ bản vẽ gia công rồi xin báo giá.</p></li>
+        <li><h3>Chưa biết tổng chi phí</h3><p>22 dòng vật tư chưa có giá. Trong đó 19 dòng là chi tiết tự gia công, như hai tấm hông, hai thanh gia cứng cổng máy và năm thanh mặt bàn.</p><p class="xu-ly"><b>Cần làm:</b> vẽ bản vẽ gia công rồi xin báo giá. Có báo giá này rồi mới mua các món lớn.</p></li>
         <li><h3>Chưa có gì được thử trên máy thật</h3><p>Mọi kết quả đến lúc này là đo trên bản 3D, tính tay hoặc kiểm trên bản vẽ.</p><p class="xu-ly"><b>Cần làm:</b> chế tạo, lắp và chạy thử.</p></li>
         <li><h3>Chưa có số liệu kinh doanh</h3><p>Hồ sơ không có doanh thu, lợi nhuận, khách hàng hay ngày hoàn thành, nên trang này không nêu.</p></li>
-        <li><h3>Giấy phép của thiết kế gốc chưa rõ</h3><p>Chưa xác minh được tác giả cho phép dùng thiết kế tới mức nào.</p><p class="xu-ly"><b>Cần làm:</b> đọc giấy phép trên GrabCAD hoặc hỏi tác giả trước khi bán máy hay chia sẻ file.</p></li>
-        <li><h3>Cổng máy có thể mềm theo hướng trái phải</h3><p>Tính tay ra 0,021 đến 0,083&nbsp;mm, mức cho phép là 0,03&nbsp;mm.</p><p class="xu-ly"><b>Phương án đã ghi:</b> tăng tấm hông từ 15 lên 20&nbsp;mm, hoặc nới tấm đế để có chỗ bắt ke góc.</p></li>
-        <li><h3>Mạch công suất có thể yếu so với động cơ</h3><p>Tài liệu của TB6600 ghi hợp nhất với động cơ tới 1,8&nbsp;N·m. Động cơ X và Y là 2,3&nbsp;N·m.</p><p class="xu-ly"><b>Phương án đã ghi:</b> nếu nóng hoặc chạy lệch thì đổi sang DM542, thêm khoảng 190.600&nbsp;đ mỗi trục.</p></li>
-        <li><h3>Nguồn điện của dao không có phần dư</h3><p>Nguồn 48&nbsp;V có công suất 500&nbsp;W, vừa bằng công suất của động cơ quay dao.</p></li>
-        <li><h3>Hai món cần hỏi lại cửa hàng</h3><p>Vít me dài 500&nbsp;mm cho trục X và Y: trang bán báo hết hàng ngày 17/12/2026. Động cơ X, Y: trang bán có hình ghi thân dài 82 và 65&nbsp;mm, bản 3D dùng 76&nbsp;mm.</p></li>
-        <li><h3>Dao có thể đâm xuống bàn</h3><p>Trục Z còn đi được 13,3&nbsp;mm sau khi mũi dao đã chạm mặt bàn.</p><p class="xu-ly"><b>Phương án đã ghi:</b> đặt công tắc hành trình và giới hạn trong phần mềm khi cài đặt máy.</p></li>
+        <li><h3>Chưa có phép dùng thiết kế gốc để gọi vốn</h3><p>GrabCAD quy định: dùng thiết kế để đổi lấy tiền, hàng hay dịch vụ thì phải được người thiết kế cho phép rõ ràng. Dự án chưa xác minh được tên tác giả và chưa có sự cho phép này.</p><p class="xu-ly"><b>Cần làm:</b> nhắn xin phép tác giả và lưu lại câu trả lời bằng chữ.</p></li>
+        <li><h3>Mặt bàn đã gia cố trên bản 3D, chưa đo thật</h3><p>Mặt bàn là năm thanh nhôm bắt ở hai đầu. Lúc chưa có thanh đỡ, tính tay với lực 100&nbsp;N ở giữa một thanh thì bàn võng 0,16 đến 0,63&nbsp;mm. Bản 3D và danh sách vật tư đã thêm bốn thanh đỡ bên dưới, tính ra còn võng nhiều nhất 0,061&nbsp;mm. Số này vẫn lớn hơn mức 0,03&nbsp;mm đặt ra cho cổng máy.</p><p class="xu-ly"><b>Cần làm:</b> khi lắp, đặt vật 10&nbsp;kg giữa bàn rồi đo. Đạt khi võng không quá 0,06&nbsp;mm.</p></li>
+        <li><h3>Tấm xe Z phải thuê phay, chưa có giá</h3><p>Tấm này giữ động cơ quay dao. Cắt tấm phẳng rồi tự khoan thì không ra được hình của nó. Giá thuê phay CHƯA XÁC MINH.</p><p class="xu-ly"><b>Cần làm:</b> hỏi giá xưởng phay. Mua gá kẹp động cơ quay dao về đo thật rồi mới khoan tấm này.</p></li>
+        <li><h3>Vít me dài 500&nbsp;mm cho trục X và Y đang hết hàng</h3><p>Trang bán đã chọn vẫn báo hết hàng khi kiểm lại ngày 26/12/2026. Thiếu món này thì không lắp được máy.</p><p class="xu-ly"><b>Phương án đã ghi:</b> mua bộ của nơi khác giá 3.150.000&nbsp;đ cho cả ba trục, so với 2.842.920&nbsp;đ đang tính. Trang bán bộ đó sửa lần cuối tháng 05/2023, giá và hàng còn hay không CHƯA XÁC MINH. Một nơi thứ ba bán 2.380.000&nbsp;đ mỗi trục.</p></li>
+        <li><h3>Hàng thật có thể khác bản 3D</h3><p>Ví dụ động cơ X, Y: trang bán có hình ghi thân dài 82 và 65&nbsp;mm, bản 3D dùng 76&nbsp;mm.</p><p class="xu-ly"><b>Đã chốt ngày 26/12/2026:</b> mua đồ có sẵn trước, đo từng món, sửa bản 3D rồi mới gửi cắt tấm.</p></li>
+        <li><h3>Chưa có hộp che, rơ-le tắt dao chưa thử</h3><p>Mảnh kim loại và dao gãy có thể văng ra. Rơ-le tắt dao đã có trong mạch, bản 3D và danh sách vật tư, nhưng chưa chạy thử lần nào. Hộp che thì chưa chọn kiểu và chưa có trong danh sách vật tư.</p><p class="xu-ly"><b>Phương án đã ghi:</b> làm hộp quanh máy có cửa trong suốt. Vật liệu chính khoảng 740.000 đến 903.000&nbsp;đ, là số ước lượng, chưa gồm bản lề, khóa và công cắt. Chưa có hộp thì chưa cắt nhát đầu tiên.</p></li>
+        <li><h3>Chỗ đặt máy chưa có dây nối đất</h3><p>Vỏ tủ điều khiển bằng tôn. Khi dây 220&nbsp;V chạm vỏ mà không có dây nối đất, cả vỏ tủ mang điện.</p><p class="xu-ly"><b>Cần làm:</b> có dây nối đất thật, đo không quá 200&nbsp;Ω, rồi mới cấp điện.</p></li>
+        <li><h3>Cổng máy có thể mềm theo hướng trái phải</h3><p>Tính tay ra 0,021 đến 0,083&nbsp;mm, mức cho phép là 0,03&nbsp;mm.</p><p class="xu-ly"><b>Phương án đã ghi:</b> giữ lực cắt ngang không quá 53&nbsp;N và đo lại khi lắp máy. Lệch quá mức thì cắt nông hơn hoặc gia cố thêm.</p></li>
+        <li><h3>Phần điện chạy sát mức cho phép</h3><p>Tài liệu của TB6600 ghi hợp nhất với động cơ tới 1,8&nbsp;N·m, động cơ X và Y là 2,3&nbsp;N·m. Nguồn 48&nbsp;V có công suất 500&nbsp;W, vừa bằng công suất của động cơ quay dao.</p><p class="xu-ly"><b>Phương án đã ghi:</b> nếu mạch công suất nóng hoặc trục chạy lệch thì đổi sang DM542, thêm khoảng 190.600&nbsp;đ mỗi trục.</p></li>
+        <li><h3>Dao dài vẫn có thể chạm bàn</h3><p>Dao thò khỏi đầu kẹp quá 35,8&nbsp;mm mà quên nâng động cơ quay dao thì mũi dao có thể chạm mặt bàn.</p><p class="xu-ly"><b>Phương án đã ghi:</b> mỗi lần thay dao thì hạ trục Z xuống hết bằng tay và kiểm khoảng hở trước khi chạy.</p></li>
       </ol>
     </section>
 
     <footer>
-      <p>Thiết kế gốc: Mini CNC Aluminio trên <a href="https://grabcad.com/library/mini-router-cnc-aluminum-1" target="_blank" rel="noopener">GrabCAD</a>. Ray và con trượt: người dùng proma trên GrabCAD. Phần hiển thị 3D dùng three.js, giấy phép MIT.</p>
-      <p>Số liệu lấy từ hồ sơ dự án, cập nhật ngày 25/12/2026. Màu trên mô hình chỉ để dễ nhìn.</p>
+      <p>Thiết kế gốc: Mini CNC Aluminio trên <a href="https://grabcad.com/library/mini-router-cnc-aluminum-1" target="_blank" rel="noopener">GrabCAD</a>. Ray và con trượt: người dùng proma trên GrabCAD. Công tắc hành trình: Mateusz Miksza trên GrabCAD. Bộ nguồn, mạch công suất và bộ điều khiển trong tủ: mẫu cùng loại trên GrabCAD, tên tác giả CHƯA XÁC MINH. Phần hiển thị 3D dùng three.js, giấy phép MIT.</p>
+      <p>Số liệu lấy từ hồ sơ dự án, cập nhật ngày 26/12/2026. Màu trên mô hình chỉ để dễ nhìn.</p>
     </footer>
   </div>
 </main>
 
 <dialog id="hop-anh" aria-label="Ảnh lớn">
-  <button type="button" class="nut" id="dong-anh">Đóng</button>
+  <div class="dau-anh"><button type="button" class="nut" id="anh-nho" aria-label="Thu nhỏ ảnh">−</button><button type="button" class="nut" id="anh-to" aria-label="Phóng to ảnh">+</button><button type="button" class="nut" id="dong-anh">Đóng</button></div>
   <div class="cuon" tabindex="0"><img id="anh-lon" alt="" width="1440" height="900"></div>
 </dialog>
 
+<dialog id="hop-mp" aria-labelledby="ten-mp">
+  <div class="dau-mp"><p id="ten-mp">Trang mô phỏng</p><button type="button" class="nut" id="dong-mp">Đóng</button></div>
+  <div id="khung-mp"></div>
+</dialog>
+
+<script src="vattu.js"></script>
 <script src="trang.js"></script>
 </body>
 </html>
